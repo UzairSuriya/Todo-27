@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="linear" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cadence — Daily, Weekly & Monthly Todo Tracker</title>
+  <meta name="description" content="Offline-ready consistency and todo tracker with weighted priorities, streaks, analytics, and wrapped reports." />
+  <meta name="theme-color" content="#0B0E14" id="meta-theme-color" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <style>
+    /* ============================================================
+       CADENCE THEME ENGINE: 12 Curated Themes × Light & Dark Mode
+       ============================================================ */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.14);
+      --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+    }
+
+    /* 1. LINEAR (Default Slate / Indigo) */
+    [data-theme="linear"][data-mode="dark"] {
+      --bg: #0b0e14; --surface: #121620; --surface-2: #1a2030; --border: #262e42;
+      --text: #eef1f7; --muted: #8b95ad; --accent: #6366f1; --accent-2: #818cf8;
+      --accent-soft: rgba(99,102,241,0.16); --accent-text: #ffffff;
+    }
+    [data-theme="linear"][data-mode="light"] {
+      --bg: #f4f5f8; --surface: #ffffff; --surface-2: #eceef4; --border: #d8dde8;
+      --text: #111827; --muted: #5f6b82; --accent: #4f46e5; --accent-2: #6366f1;
+      --accent-soft: rgba(79,70,229,0.12); --accent-text: #ffffff;
+    }
+
+    /* 2. NOTION (Paper / Charcoal) */
+    [data-theme="notion"][data-mode="dark"] {
+      --bg: #191919; --surface: #202020; --surface-2: #2a2a2a; --border: #373737;
+      --text: #e9e9e7; --muted: #9b9a97; --accent: #e16259; --accent-2: #eb7f77;
+      --accent-soft: rgba(225,98,89,0.16); --accent-text: #ffffff;
+    }
+    [data-theme="notion"][data-mode="light"] {
+      --bg: #f7f6f3; --surface: #ffffff; --surface-2: #efede8; --border: #dfdcd5;
+      --text: #37352f; --muted: #787774; --accent: #d44c47; --accent-2: #e16259;
+      --accent-soft: rgba(212,76,71,0.11); --accent-text: #ffffff;
+    }
+
+    /* 3. NORD (Arctic Frost) */
+    [data-theme="nord"][data-mode="dark"] {
+      --bg: #242933; --surface: #2e3440; --surface-2: #3b4252; --border: #434c5e;
+      --text: #eceff4; --muted: #9aa5b8; --accent: #88c0d0; --accent-2: #81a1c1;
+      --accent-soft: rgba(136,192,208,0.18); --accent-text: #1e242d;
+    }
+    [data-theme="nord"][data-mode="light"] {
+      --bg: #e5e9f0; --surface: #f4f6f9; --surface-2: #eceff4; --border: #cfd6e3;
+      --text: #2e3440; --muted: #5a657b; --accent: #4c7ea3; --accent-2: #5e81ac;
+      --accent-soft: rgba(76,126,163,0.14); --accent-text: #ffffff;
+    }
+
+    /* 4. CATPPUCCIN (Mocha / Latte) */
+    [data-theme="catppuccin"][data-mode="dark"] {
+      --bg: #1e1e2e; --surface: #252538; --surface-2: #313244; --border: #45475a;
+      --text: #cdd6f4; --muted: #9399b2; --accent: #cba6f7; --accent-2: #b4befe;
+      --accent-soft: rgba(203,166,247,0.16); --accent-text: #1e1e2e;
+    }
+    [data-theme="catppuccin"][data-mode="light"] {
+      --bg: #eff1f5; --surface: #ffffff; --surface-2: #e6e9ef; --border: #ccd0da;
+      --text: #4c4f69; --muted: #6c6f85; --accent: #8839ef; --accent-2: #7287fd;
+      --accent-soft: rgba(136,57,239,0.12); --accent-text: #ffffff;
+    }
+
+    /* 5. MATCHA (Studio Botanical) */
+    [data-theme="matcha"][data-mode="dark"] {
+      --bg: #121714; --surface: #18201b; --surface-2: #222e26; --border: #2f4034;
+      --text: #e6efe8; --muted: #8ea595; --accent: #68b684; --accent-2: #88c99f;
+      --accent-soft: rgba(104,182,132,0.18); --accent-text: #0f1712;
+    }
+    [data-theme="matcha"][data-mode="light"] {
+      --bg: #f1f5f1; --surface: #fafcfa; --surface-2: #e5ece5; --border: #ccd8cd;
+      --text: #1e2a21; --muted: #5a6d5e; --accent: #2f7d4c; --accent-2: #489765;
+      --accent-soft: rgba(47,125,76,0.12); --accent-text: #ffffff;
+    }
+
+    /* 6. GRUVBOX (Warm Retro) */
+    [data-theme="gruvbox"][data-mode="dark"] {
+      --bg: #1d2021; --surface: #282828; --surface-2: #3c3836; --border: #504945;
+      --text: #ebdbb2; --muted: #a89984; --accent: #fe8019; --accent-2: #fabd2f;
+      --accent-soft: rgba(254,128,25,0.18); --accent-text: #1d2021;
+    }
+    [data-theme="gruvbox"][data-mode="light"] {
+      --bg: #f2e5bc; --surface: #fbf1c7; --surface-2: #ebdbb2; --border: #d5c4a1;
+      --text: #3c3836; --muted: #665c54; --accent: #af3a03; --accent-2: #d65d0e;
+      --accent-soft: rgba(175,58,3,0.12); --accent-text: #ffffff;
+    }
+
+    /* 7. SOLARIZED (Cream / Deep Teal) */
+    [data-theme="solarized"][data-mode="dark"] {
+      --bg: #002b36; --surface: #073642; --surface-2: #0d4554; --border: #1b5666;
+      --text: #eee8d5; --muted: #93a1a1; --accent: #2aa198; --accent-2: #268bd2;
+      --accent-soft: rgba(42,161,152,0.2); --accent-text: #002129;
+    }
+    [data-theme="solarized"][data-mode="light"] {
+      --bg: #fdf6e3; --surface: #fffdf5; --surface-2: #eee8d5; --border: #dcd4bd;
+      --text: #3c4d52; --muted: #657b83; --accent: #1d7a73; --accent-2: #268bd2;
+      --accent-soft: rgba(29,122,115,0.13); --accent-text: #ffffff;
+    }
+
+    /* 8. SWISS (Editorial Red & Mono) */
+    [data-theme="swiss"][data-mode="dark"] {
+      --bg: #101010; --surface: #181818; --surface-2: #242424; --border: #333333;
+      --text: #f5f5f5; --muted: #9e9e9e; --accent: #ff3b30; --accent-2: #ff6961;
+      --accent-soft: rgba(255,59,48,0.16); --accent-text: #ffffff;
+    }
+    [data-theme="swiss"][data-mode="light"] {
+      --bg: #f4f4f2; --surface: #ffffff; --surface-2: #eaeae6; --border: #d4d4ce;
+      --text: #111111; --muted: #595959; --accent: #d9261c; --accent-2: #ff3b30;
+      --accent-soft: rgba(217,38,28,0.1); --accent-text: #ffffff;
+    }
+
+    /* 9. ROSE PINE (Dusk / Dawn) */
+    [data-theme="rosepine"][data-mode="dark"] {
+      --bg: #191724; --surface: #1f1d2e; --surface-2: #26233a; --border: #393552;
+      --text: #e0def4; --muted: #908caa; --accent: #ebbcba; --accent-2: #f6c177;
+      --accent-soft: rgba(235,188,186,0.18); --accent-text: #191724;
+    }
+    [data-theme="rosepine"][data-mode="light"] {
+      --bg: #faf4ed; --surface: #fffaf3; --surface-2: #f2e9e1; --border: #dfdad9;
+      --text: #575279; --muted: #797593; --accent: #b4637a; --accent-2: #d7827e;
+      --accent-soft: rgba(180,99,122,0.12); --accent-text: #ffffff;
+    }
+
+    /* 10. DRACULA (Cyber / Soft Daylight) */
+    [data-theme="dracula"][data-mode="dark"] {
+      --bg: #1b1c26; --surface: #282a36; --surface-2: #343746; --border: #44475a;
+      --text: #f8f8f2; --muted: #9aa0bd; --accent: #ff79c6; --accent-2: #bd93f9;
+      --accent-soft: rgba(255,121,198,0.16); --accent-text: #1b1c26;
+    }
+    [data-theme="dracula"][data-mode="light"] {
+      --bg: #f6f4fa; --surface: #ffffff; --surface-2: #ece7f5; --border: #d7cee8;
+      --text: #282a36; --muted: #625b78; --accent: #b83280; --accent-2: #7c3aed;
+      --accent-soft: rgba(184,50,128,0.11); --accent-text: #ffffff;
+    }
+
+    /* 11. TERRACOTTA (Mediterranean Clay) */
+    [data-theme="terracotta"][data-mode="dark"] {
+      --bg: #1c1614; --surface: #261d1a; --surface-2: #332722; --border: #473630;
+      --text: #f5ebe6; --muted: #b09b91; --accent: #e07a5f; --accent-2: #f2cc8f;
+      --accent-soft: rgba(224,122,95,0.18); --accent-text: #1c1614;
+    }
+    [data-theme="terracotta"][data-mode="light"] {
+      --bg: #f8f1ec; --surface: #fffbf8; --surface-2: #efe3da; --border: #decbc0;
+      --text: #2d1f1a; --muted: #70584d; --accent: #c4583b; --accent-2: #d97757;
+      --accent-soft: rgba(196,88,59,0.12); --accent-text: #ffffff;
+    }
+
+    /* 12. COBALT (Ocean / Electric Blue) */
+    [data-theme="cobalt"][data-mode="dark"] {
+      --bg: #0c1424; --surface: #132038; --surface-2: #1c2e4d; --border: #28406b;
+      --text: #eaf1ff; --muted: #8ea6cc; --accent: #38bdf8; --accent-2: #60a5fa;
+      --accent-soft: rgba(56,189,248,0.17); --accent-text: #061324;
+    }
+    [data-theme="cobalt"][data-mode="light"] {
+      --bg: #eef4fc; --surface: #ffffff; --surface-2: #e1ebf7; --border: #c5d6ec;
+      --text: #0f2544; --muted: #4e698d; --accent: #0284c7; --accent-2: #2563eb;
+      --accent-soft: rgba(2,132,199,0.11); --accent-text: #ffffff;
+    }
+
+    /* Base reset & layout */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background var(--transition), color var(--transition);
+      padding-bottom: 84px;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    .app-shell { max-width: 960px; margin: 0 auto; padding: 14px 16px 24px; }
+
+    /* Header */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 10px 0 14px; border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2);
+      border: 1px solid var(--border); display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 11px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600;
+      transition: var(--transition);
+    }
+    .pill-btn:hover { background: var(--surface-2); border-color: var(--accent); }
+    .streak-pill { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 5px; border-radius: var(--radius-md); margin-bottom: 16px;
+    }
+    .nav-tab {
+      padding: 8px 6px; border-radius: var(--radius-sm); font-size: 0.8rem;
+      font-weight: 600; color: var(--muted); transition: var(--transition);
+      text-align: center;
+    }
+    .nav-tab.active { background: var(--accent); color: var(--accent-text); }
+    .nav-tab:not(.active):hover { color: var(--text); background: var(--surface-2); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .card-title { font-size: 0.95rem; font-weight: 700; }
+    .card-sub { font-size: 0.78rem; color: var(--muted); }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px; text-align: left;
+    }
+    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1.35rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-val.accent { color: var(--accent); }
+
+    /* Period Sub-tabs & Progress */
+    .seg-bar { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; border: 1px solid var(--border); }
+    .seg-btn {
+      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      color: var(--muted); transition: var(--transition);
+    }
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+    .progress-track {
+      height: 10px; width: 100%; background: var(--surface-2);
+      border-radius: 999px; overflow: hidden; margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px; transition: width 0.3s ease;
+    }
+
+    /* Add Todo Form */
+    .add-form { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; }
+    .input, .select {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.9rem;
+      outline: none; transition: var(--transition);
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: var(--radius-sm); font-size: 0.85rem;
+      font-weight: 600; transition: var(--transition);
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-text); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .btn-danger { background: rgba(239,68,68,0.14); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+
+    /* Todo List */
+    .todo-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .todo-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 12px; border-radius: var(--radius-md);
+      background: var(--surface-2); border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .todo-item.done { opacity: 0.65; }
+    .todo-item.done .todo-title { text-decoration: line-through; color: var(--muted); }
+    .todo-item.deferred { border-style: dashed; opacity: 0.72; }
+    .check-btn {
+      width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+      border: 2px solid var(--muted); display: grid; place-items: center;
+      transition: var(--transition);
+    }
+    .todo-item.done .check-btn { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .todo-main { flex: 1; min-width: 0; }
+    .todo-title { font-size: 0.92rem; font-weight: 600; word-break: break-word; }
+    .todo-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; align-items: center; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .tag.p5 { color: #ef4444; border-color: rgba(239,68,68,0.4); }
+    .tag.p4 { color: #f97316; border-color: rgba(249,115,22,0.4); }
+    .tag.p3 { color: #eab308; border-color: rgba(234,179,8,0.4); }
+    .tag.p2 { color: #38bdf8; border-color: rgba(56,189,248,0.4); }
+    .tag.p1 { color: var(--muted); }
+    .tag.deferred-tag { color: var(--warning); border-color: rgba(245,158,11,0.45); }
+    .todo-actions { display: flex; gap: 4px; }
+    .icon-btn {
+      width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center;
+      color: var(--muted); transition: var(--transition); font-size: 0.85rem;
+    }
+    .icon-btn:hover { background: var(--surface); color: var(--text); }
+    .icon-btn.del:hover { color: var(--danger); }
+
+    /* Banner */
+    .banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      margin-bottom: 14px; font-size: 0.84rem;
+    }
+
+    /* Charts & Heatmap */
+    .chart-wrap { width: 100%; overflow-x: auto; }
+    .heatmap-grid {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px;
+    }
+    .heat-cell {
+      aspect-ratio: 1 / 1; border-radius: 6px; background: var(--surface-2);
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-size: 0.65rem;
+      color: var(--muted); cursor: pointer; transition: var(--transition);
+    }
+    .heat-cell:hover { transform: scale(1.06); border-color: var(--accent); }
+    .heat-cell.l1 { background: color-mix(in srgb, var(--accent) 25%, var(--surface-2)); color: var(--text); }
+    .heat-cell.l2 { background: color-mix(in srgb, var(--accent) 50%, var(--surface-2)); color: var(--accent-text); }
+    .heat-cell.l3 { background: color-mix(in srgb, var(--accent) 78%, var(--surface-2)); color: var(--accent-text); }
+    .heat-cell.l4 { background: var(--accent); color: var(--accent-text); font-weight: 700; }
+
+    /* Calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-head { text-align: center; font-size: 0.7rem; color: var(--muted); font-weight: 700; padding-bottom: 4px; }
+    .cal-day {
+      min-height: 52px; border-radius: 8px; padding: 5px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: var(--transition); font-size: 0.78rem;
+    }
+    .cal-day:hover { border-color: var(--accent); }
+    .cal-day.selected { border: 2px solid var(--accent); background: var(--accent-soft); }
+    .cal-day.empty { opacity: 0.25; cursor: default; }
+    .cal-score { font-size: 0.64rem; font-weight: 700; color: var(--accent); }
+
+    /* Theme Grid */
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .theme-card {
+      padding: 10px; border-radius: var(--radius-md); border: 2px solid var(--border);
+      background: var(--surface-2); cursor: pointer; text-align: left;
+      transition: var(--transition);
+    }
+    .theme-card:hover { border-color: var(--accent); }
+    .theme-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .swatches { display: flex; gap: 4px; margin-bottom: 8px; }
+    .swatch { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(128,128,128,0.3); }
+    .theme-name { font-size: 0.82rem; font-weight: 700; }
+    .theme-desc { font-size: 0.68rem; color: var(--muted); }
+
+    /* Wrapped Card */
+    .wrapped-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+      border: 1px solid var(--accent); border-radius: var(--radius-lg); padding: 20px;
+    }
+    .wrapped-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    .wrapped-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+
+    /* Badges */
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
+    .badge-item {
+      padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border);
+      background: var(--surface-2); opacity: 0.45;
+    }
+    .badge-item.unlocked { opacity: 1; border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(100px);
+      background: var(--text); color: var(--bg); padding: 10px 16px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-md);
+      transition: transform 0.22s ease; z-index: 999;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast button { color: var(--accent-2); font-weight: 800; text-decoration: underline; }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+    .empty-state { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 0.88rem; }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .add-form { grid-template-columns: 1fr 1fr; }
+      .add-form input.input { grid-column: 1 / -1; }
+      .wrapped-grid { grid-template-columns: 1fr; }
+      .heatmap-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    @media print {
+      .topbar, .nav-tabs, .no-print, .toast { display: none !important; }
+      body { padding: 0; background: #fff; color: #000; }
+      .card, .wrapped-card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="13" width="4" height="8" rx="1.5" fill="var(--accent)" opacity="0.65"/>
+            <rect x="10" y="9" width="4" height="12" rx="1.5" fill="var(--accent)" opacity="0.85"/>
+            <rect x="17" y="5" width="4" height="16" rx="1.5" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Cadence</h1>
+          <small id="logical-date-label">Loading date…</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn streak-pill" id="header-streak-btn" title="Current streak">🔥 <span id="hdr-streak">0</span>d</button>
+        <button class="pill-btn" id="quick-mode-btn" title="Toggle Light / Dark Mode">🌙</button>
+      </div>
+    </header>
+
+    <!-- Primary Nav -->
+    <nav class="nav-tabs" aria-label="Primary navigation">
+      <button class="nav-tab active" data-view="todos">Todos</button>
+      <button class="nav-tab" data-view="analytics">Charts</button>
+      <button class="nav-tab" data-view="calendar">History</button>
+      <button class="nav-tab" data-view="wrapped">Wrapped</button>
+      <button class="nav-tab" data-view="settings">Settings</button>
+    </nav>
+
+    <!-- ==================== VIEW 1: TODOS ==================== -->
+    <section id="view-todos" class="view active">
+      <div id="rollover-banner" class="banner" style="display:none;">
+        <span>You have <strong id="rollover-count">0</strong> unfinished task(s) from yesterday.</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-primary" id="btn-rollover-all">Move to Today</button>
+          <button class="btn btn-ghost" id="btn-rollover-dismiss">Dismiss</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Weighted Score</div>
+          <div class="stat-val accent"><span id="stat-score">0</span>%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Completed</div>
+          <div class="stat-val"><span id="stat-done">0</span>/<span id="stat-total">0</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Streak (60%+)</div>
+          <div class="stat-val"><span id="stat-streak">0</span>d</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Streak Freezes</div>
+          <div class="stat-val">🧊 <span id="stat-freezes">0</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div class="seg-bar" role="tablist">
+            <button class="seg-btn active" data-scope="daily">Daily</button>
+            <button class="seg-btn" data-scope="weekly">Weekly</button>
+            <button class="seg-btn" data-scope="monthly">Monthly</button>
+          </div>
+          <div class="card-sub" id="scope-label">Today</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="scope-progress" style="width:0%"></div>
+        </div>
+
+        <!-- Add Todo Form -->
+        <form class="add-form" id="add-todo-form" style="margin-top:14px;">
+          <input class="input" id="todo-input" type="text" placeholder="Add a task (e.g., Practice Trigonometry 30m)…" required />
+          <select class="select" id="todo-priority" title="Priority weight (1–5)">
+            <option value="5">P5 (Critical)</option>
+            <option value="4">P4 (High)</option>
+            <option value="3" selected>P3 (Medium)</option>
+            <option value="2">P2 (Low)</option>
+            <option value="1">P1 (Tiny)</option>
+          </select>
+          <select class="select" id="todo-category" title="Category">
+            <option value="Study">Study</option>
+            <option value="Coding">Coding</option>
+            <option value="Health">Health</option>
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+          </select>
+          <button class="btn btn-primary" type="submit">+ Add</button>
+        </form>
+
+        <div id="todo-list" class="todo-list"></div>
+      </div>
+
+      <!-- Recurring Templates Quick Panel -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Recurring Templates</div>
+            <div class="card-sub">Auto-added to your Daily, Weekly, or Monthly list</div>
+          </div>
+        </div>
+        <form class="add-form" id="add-template-form">
+          <input class="input" id="tpl-input" type="text" placeholder="New recurring task…" required />
+          <select class="select" id="tpl-scope">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+          <select class="select" id="tpl-priority">
+            <option value="5">P5</option>
+            <option value="4">P4</option>
+            <option value="3" selected>P3</option>
+            <option value="2">P2</option>
+            <option value="1">P1</option>
+          </select>
+          <button class="btn btn-ghost" type="submit">+ Save</button>
+        </form>
+        <div id="template-list" class="todo-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ANALYTICS ==================== -->
+    <section id="view-analytics" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">30-Day Consistency Heatmap</div>
+            <div class="card-sub">Weighted completion score per day (tap a tile to inspect)</div>
+          </div>
+        </div>
+        <div id="heatmap-grid" class="heatmap-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">14-Day Weighted Score Trend</div>
+            <div class="card-sub">Dashed line shows your streak threshold (<span id="chart-thresh-label">60</span>%)</div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="trend-chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Category Breakdown (Last 30 Days)</div>
+            <div class="card-sub">Completion rate across your task categories</div>
+          </div>
+        </div>
+        <div id="category-chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Badges & Milestones</div>
+            <div class="card-sub">Earn Bronze, Silver, Gold, and Platinum badges</div>
+          </div>
+        </div>
+        <div id="badge-grid" class="badge-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CALENDAR HISTORY ==================== -->
+    <section id="view-calendar" class="view">
+      <div class="card">
+        <div class="card-header">
+          <button class="btn btn-ghost" id="cal-prev">←</button>
+          <div class="card-title" id="cal-month-label">Month</div>
+          <button class="btn btn-ghost" id="cal-next">→</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title" id="cal-selected-title">Selected Day</div>
+            <div class="card-sub" id="cal-selected-sub">Tap a day above to view or edit history</div>
+          </div>
+        </div>
+        <div id="cal-day-todos" class="todo-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: WRAPPED & REPORTS ==================== -->
+    <section id="view-wrapped" class="view">
+      <div class="card no-print">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div class="seg-bar">
+            <button class="seg-btn active" data-wrap="week">This Week</button>
+            <button class="seg-btn" data-wrap="month">This Month</button>
+            <button class="seg-btn" data-wrap="all">All-Time</button>
+          </div>
+          <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <div id="wrapped-output" class="wrapped-card"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: SETTINGS & THEMES ==================== -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Appearance — Mode & Curated Themes</div>
+            <div class="card-sub">Every theme supports both Light and Dark mode</div>
+          </div>
+          <div class="seg-bar">
+            <button class="seg-btn" id="mode-light-btn" data-mode-pick="light">☀️ Light</button>
+            <button class="seg-btn" id="mode-dark-btn" data-mode-pick="dark">🌙 Dark</button>
+          </div>
+        </div>
+        <div class="theme-grid" id="theme-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">Rules & Rollover</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <label class="stat-label" for="setting-rollover">Logical Day Rollover Hour</label>
+            <select class="select" id="setting-rollover" style="width:100%; margin-top:6px;">
+              <option value="0">12:00 AM (Midnight)</option>
+              <option value="2">2:00 AM</option>
+              <option value="4">4:00 AM (Night Owl Default)</option>
+              <option value="5">5:00 AM</option>
+              <option value="6">6:00 AM</option>
+            </select>
+          </div>
+          <div>
+            <label class="stat-label" for="setting-threshold">Streak Minimum Score (%)</label>
+            <select class="select" id="setting-threshold" style="width:100%; margin-top:6px;">
+              <option value="50">50%+</option>
+              <option value="60">60%+ (Default)</option>
+              <option value="70">70%+</option>
+              <option value="80">80%+</option>
+              <option value="100">100% (Strict)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">Data Backup & Demo</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary" id="btn-export-json">Export JSON Backup</button>
+          <label class="btn btn-ghost" style="cursor:pointer;">
+            Import JSON Backup
+            <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+          </label>
+          <button class="btn btn-ghost" id="btn-load-demo">Load 30-Day Demo Data</button>
+          <button class="btn btn-danger" id="btn-reset-all">Reset All Data</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Undo Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-msg">Updated</span>
+    <button id="toast-undo" style="display:none;">Undo</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cadence_app_v2';
+
+    const THEMES = [
+      { id: 'linear',     name: 'Linear Slate',    desc: 'Crisp indigo UI',       dark: ['#0b0e14','#121620','#6366f1'], light: ['#f4f5f8','#ffffff','#4f46e5'] },
+      { id: 'notion',     name: 'Notion Paper',    desc: 'Warm minimal docs',     dark: ['#191919','#202020','#e16259'], light: ['#f7f6f3','#ffffff','#d44c47'] },
+      { id: 'nord',       name: 'Nord Frost',      desc: 'Calm arctic blue',      dark: ['#242933','#2e3440','#88c0d0'], light: ['#e5e9f0','#f4f6f9','#4c7ea3'] },
+      { id: 'catppuccin', name: 'Catppuccin',      desc: 'Pastel Mocha / Latte',  dark: ['#1e1e2e','#252538','#cba6f7'], light: ['#eff1f5','#ffffff','#8839ef'] },
+      { id: 'matcha',     name: 'Matcha Studio',   desc: 'Botanical focus green', dark: ['#121714','#18201b','#68b684'], light: ['#f1f5f1','#fafcfa','#2f7d4c'] },
+      { id: 'gruvbox',    name: 'Gruvbox Warm',    desc: 'Retro amber contrast',  dark: ['#1d2021','#282828','#fe8019'], light: ['#f2e5bc','#fbf1c7','#af3a03'] },
+      { id: 'solarized',  name: 'Solarized',       desc: 'Cream & deep teal',     dark: ['#002b36','#073642','#2aa198'], light: ['#fdf6e3','#fffdf5','#1d7a73'] },
+      { id: 'swiss',      name: 'Swiss Editorial', desc: 'Bold red & mono',       dark: ['#101010','#181818','#ff3b30'], light: ['#f4f4f2','#ffffff','#d9261c'] },
+      { id: 'rosepine',   name: 'Rosé Pine',       desc: 'Muted dusk & dawn',     dark: ['#191724','#1f1d2e','#ebbcba'], light: ['#faf4ed','#fffaf3','#b4637a'] },
+      { id: 'dracula',    name: 'Dracula',         desc: 'Vibrant dusk magenta',  dark: ['#1b1c26','#282a36','#ff79c6'], light: ['#f6f4fa','#ffffff','#b83280'] },
+      { id: 'terracotta', name: 'Terracotta',      desc: 'Mediterranean clay',    dark: ['#1c1614','#261d1a','#e07a5f'], light: ['#f8f1ec','#fffbf8','#c4583b'] },
+      { id: 'cobalt',     name: 'Cobalt Ocean',    desc: 'Clean electric blue',   dark: ['#0c1424','#132038','#38bdf8'], light: ['#eef4fc','#ffffff','#0284c7'] }
+    ];
+
+    const DEFAULT_STATE = {
+      settings: {
+        theme: 'linear',
+        mode: 'dark',
+        rolloverHour: 4,
+        streakThreshold: 60
+      },
+      todos: [],      // { id, title, scope: daily|weekly|monthly, periodKey, priority: 1..5, category, done, deferred }
+      templates: [],  // { id, title, scope, priority, category }
+      appliedPeriods: {}, // { 'daily:2026-12-26': true }
+      dismissedRolloverDate: null
+    };
+
+    let state = loadState();
+    let currentView = 'todos';
+    let currentScope = 'daily';
+    let currentWrapRange = 'week';
+    let calCursor = new Date();
+    let selectedCalDate = null;
+    let lastUndoSnapshot = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getLogicalDate(dateObj = new Date()) {
+      const d = new Date(dateObj.getTime());
+      d.setHours(d.getHours() - Number(state.settings.rolloverHour || 0));
+      return d;
+    }
+
+    function fmtDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getWeekKey(d) {
+      const temp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      const dayNum = temp.getUTCDay() || 7;
+      temp.setUTCDate(temp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(temp.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((temp - yearStart) / 86400000) + 1) / 7);
+      return `${temp.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+    }
+
+    function getMonthKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getPeriodKey(scope, dateObj = getLogicalDate()) {
+      if (scope === 'daily') return fmtDate(dateObj);
+      if (scope === 'weekly') return getWeekKey(dateObj);
+      return getMonthKey(dateObj);
+    }
+
+    function getYesterdayKey() {
+      const d = getLogicalDate();
+      d.setDate(d.getDate() - 1);
+      return fmtDate(d);
+    }
+
+    function applyTemplatesForCurrentPeriods() {
+      const logDate = getLogicalDate();
+      ['daily', 'weekly', 'monthly'].forEach(scope => {
+        const key = getPeriodKey(scope, logDate);
+        const flag = `${scope}:${key}`;
+        if (state.appliedPeriods[flag]) return;
+        const matching = state.templates.filter(t => t.scope === scope);
+        if (matching.length) {
+          matching.forEach(t => {
+            state.todos.push({
+              id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+              title: t.title,
+              scope,
+              periodKey: key,
+              priority: Number(t.priority),
+              category: t.category || 'Personal',
+              done: false,
+              deferred: false
+            });
+          });
+          state.appliedPeriods[flag] = true;
+          saveState();
+        }
+      });
+    }
+
+    function calcScore(list) {
+      const active = list.filter(t => !t.deferred);
+      if (!active.length) return { pct: 0, done: 0, total: 0, earned: 0, possible: 0 };
+      const possible = active.reduce((s, t) => s + Number(t.priority || 1), 0);
+      const earned = active.filter(t => t.done).reduce((s, t) => s + Number(t.priority || 1), 0);
+      const done = active.filter(t => t.done).length;
+      return {
+        pct: Math.round((earned / possible) * 100),
+        done,
+        total: active.length,
+        earned,
+        possible
+      };
+    }
+
+    function computeStreak() {
+      const threshold = Number(state.settings.streakThreshold || 60);
+      const today = getLogicalDate();
+      let streak = 0;
+      let freezesEarned = 0;
+      let freezesUsed = 0;
+      let running = 0;
+
+      // Scan last 60 days oldest -> newest to track earned freezes
+      for (let i = 59; i >= 0; i--) {
+        const d = new Date(today.getTime());
+        d.setDate(d.getDate() - i);
+        const k = fmtDate(d);
+        const list = state.todos.filter(t => t.scope === 'daily' && t.periodKey === k);
+        const sc = calcScore(list);
+        if (list.length === 0) continue;
+        if (sc.pct >= threshold) {
+          running++;
+          if (running % 7 === 0) freezesEarned++;
+        } else if (i > 0) {
+          if (freezesEarned - freezesUsed > 0) {
+            freezesUsed++;
+          } else {
+            running = 0;
+          }
+        }
+      }
+
+      // Current streak counting backward from today (allow today incomplete without breaking)
+      streak = 0;
+      let availFreezes = Math.max(0, freezesEarned - freezesUsed);
+      let tempFreezes = availFreezes;
+      for (let i = 0; i < 60; i++) {
+        const d = new Date(today.getTime());
+        d.setDate(d.getDate() - i);
+        const k = fmtDate(d);
+        const list = state.todos.filter(t => t.scope === 'daily' && t.periodKey === k);
+        const sc = calcScore(list);
+        if (i === 0 && (list.length === 0 || sc.pct < threshold)) continue;
+        if (list.length > 0 && sc.pct >= threshold) {
+          streak++;
+        } else if (list.length > 0 && tempFreezes > 0) {
+          tempFreezes--;
+        } else {
+          break;
+        }
+      }
+      return { streak, freezes: availFreezes };
+    }
+
+    function applyTheme() {
+      const { theme, mode } = state.settings;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-mode', mode);
+      const tObj = THEMES.find(t => t.id === theme) || THEMES[0];
+      const bg = mode === 'dark' ? tObj.dark[0] : tObj.light[0];
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', bg);
+      document.getElementById('quick-mode-btn').textContent = mode === 'dark' ? '☀️' : '🌙';
+      document.getElementById('mode-light-btn').classList.toggle('active', mode === 'light');
+      document.getElementById('mode-dark-btn').classList.toggle('active', mode === 'dark');
+    }
+
+    function showToast(msg, allowUndo = false) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      const undoBtn = document.getElementById('toast-undo');
+      undoBtn.style.display = allowUndo && lastUndoSnapshot ? 'inline' : 'none';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    function snapshotForUndo() {
+      lastUndoSnapshot = JSON.stringify(state.todos);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    function renderAll() {
+      applyTheme();
+      const ld = getLogicalDate();
+      document.getElementById('logical-date-label').textContent =
+        ld.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      const { streak, freezes } = computeStreak();
+      document.getElementById('hdr-streak').textContent = streak;
+      document.getElementById('stat-streak').textContent = streak;
+      document.getElementById('stat-freezes').textContent = freezes;
+      document.getElementById('chart-thresh-label').textContent = state.settings.streakThreshold;
+      document.getElementById('setting-rollover').value = String(state.settings.rolloverHour);
+      document.getElementById('setting-threshold').value = String(state.settings.streakThreshold);
+
+      renderTodosView();
+      renderTemplates();
+      if (currentView === 'analytics') renderAnalytics();
+      if (currentView === 'calendar') renderCalendar();
+      if (currentView === 'wrapped') renderWrapped();
+      if (currentView === 'settings') renderThemeGrid();
+    }
+
+    function renderTodosView() {
+      const key = getPeriodKey(currentScope);
+      const labels = {
+        daily: `Today (${key})`,
+        weekly: `Week ${key}`,
+        monthly: `Month ${key}`
+      };
+      document.getElementById('scope-label').textContent = labels[currentScope];
+
+      // Rollover banner (only in daily view)
+      const yKey = getYesterdayKey();
+      const missed = state.todos.filter(t => t.scope === 'daily' && t.periodKey === yKey && !t.done && !t.deferred);
+      const banner = document.getElementById('rollover-banner');
+      if (currentScope === 'daily' && missed.length > 0 && state.dismissedRolloverDate !== yKey) {
+        banner.style.display = 'flex';
+        document.getElementById('rollover-count').textContent = missed.length;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      const list = state.todos.filter(t => t.scope === currentScope && t.periodKey === key);
+      const sc = calcScore(list);
+      document.getElementById('stat-score').textContent = sc.pct;
+      document.getElementById('stat-done').textContent = sc.done;
+      document.getElementById('stat-total').textContent = sc.total;
+      document.getElementById('scope-progress').style.width = `${sc.pct}%`;
+
+      const container = document.getElementById('todo-list');
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">No ${currentScope} todos yet. Add one above to start building your score!</div>`;
+        return;
+      }
+      container.innerHTML = list.map(t => `
+        <div class="todo-item ${t.done ? 'done' : ''} ${t.deferred ? 'deferred' : ''}">
+          <button class="check-btn" onclick="toggleTodo('${t.id}')" aria-label="Toggle done">${t.done ? '✓' : ''}</button>
+          <div class="todo-main">
+            <div class="todo-title">${escapeHtml(t.title)}</div>
+            <div class="todo-meta">
+              <span class="tag p${t.priority}">P${t.priority}</span>
+              <span class="tag">${escapeHtml(t.category)}</span>
+              ${t.deferred ? '<span class="tag deferred-tag">Deferred (excluded from score)</span>' : ''}
+            </div>
+          </div>
+          <div class="todo-actions">
+            <button class="icon-btn" title="${t.deferred ? 'Restore to active' : 'Mark for later (exclude from score)'}" onclick="toggleDefer('${t.id}')">${t.deferred ? '↩' : '⏳'}</button>
+            <button class="icon-btn" title="Quick edit" onclick="editTodo('${t.id}')">✎</button>
+            <button class="icon-btn del" title="Delete" onclick="deleteTodo('${t.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTemplates() {
+      const box = document.getElementById('template-list');
+      if (!state.templates.length) {
+        box.innerHTML = `<div class="empty-state" style="padding:14px;">No recurring templates yet. Save habits you repeat daily, weekly, or monthly.</div>`;
+        return;
+      }
+      box.innerHTML = state.templates.map(t => `
+        <div class="todo-item">
+          <div class="todo-main">
+            <div class="todo-title">${escapeHtml(t.title)}</div>
+            <div class="todo-meta">
+              <span class="tag">${t.scope}</span>
+              <span class="tag p${t.priority}">P${t.priority}</span>
+            </div>
+          </div>
+          <button class="icon-btn del" onclick="deleteTemplate('${t.id}')">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function renderAnalytics() {
+      const today = getLogicalDate();
+      // 1. 30-day heatmap
+      const hm = document.getElementById('heatmap-grid');
+      const days30 = [];
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(today.getTime());
+        d.setDate(d.getDate() - i);
+        const k = fmtDate(d);
+        const list = state.todos.filter(t => t.scope === 'daily' && t.periodKey === k);
+        const sc = calcScore(list);
+        days30.push({ date: k, dayNum: d.getDate(), ...sc, hasData: list.length > 0 });
+      }
+      hm.innerHTML = days30.map(d => {
+        let lvl = '';
+        if (d.hasData) {
+          if (d.pct >= 85) lvl = 'l4';
+          else if (d.pct >= 60) lvl = 'l3';
+          else if (d.pct >= 30) lvl = 'l2';
+          else if (d.pct > 0) lvl = 'l1';
+        }
+        return `<div class="heat-cell ${lvl}" title="${d.date}: ${d.pct}%" onclick="jumpToDate('${d.date}')">
+          <span>${d.dayNum}</span>
+          <span style="font-size:0.56rem;">${d.hasData ? d.pct + '%' : '-'}</span>
+        </div>`;
+      }).join('');
+
+      // 2. 14-day SVG Trend Chart
+      const last14 = days30.slice(-14);
+      const W = 560, H = 170, padL = 32, padR = 14, padT = 16, padB = 26;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const pts = last14.map((d, idx) => {
+        const x = padL + (idx / 13) * cw;
+        const y = padT + ch - (d.pct / 100) * ch;
+        return { x, y, ...d };
+      });
+      const threshY = padT + ch - (state.settings.streakThreshold / 100) * ch;
+      const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      document.getElementById('trend-chart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+          <line x1="${padL}" y1="${threshY}" x2="${W - padR}" y2="${threshY}" stroke="var(--warning)" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <text x="4" y="${padT + 4}" font-size="10" fill="var(--muted)">100</text>
+          <text x="10" y="${padT + ch + 4}" font-size="10" fill="var(--muted)">0</text>
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" points="${poly}"/>
+          ${pts.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="var(--accent)"/>
+            <text x="${p.x}" y="${H - 6}" text-anchor="middle" font-size="9" fill="var(--muted)">${p.dayNum}</text>
+          `).join('')}
+        </svg>
+      `;
+
+      // 3. Category Breakdown
+      const cats = {};
+      state.todos.forEach(t => {
+        if (t.deferred) return;
+        const c = t.category || 'Personal';
+        if (!cats[c]) cats[c] = { done: 0, total: 0 };
+        cats[c].total++;
+        if (t.done) cats[c].done++;
+      });
+      const catEl = document.getElementById('category-chart');
+      const keys = Object.keys(cats);
+      catEl.innerHTML = keys.length ? keys.map(c => {
+        const pct = Math.round((cats[c].done / cats[c].total) * 100);
+        return `
+          <div style="margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600;">
+              <span>${escapeHtml(c)}</span>
+              <span>${cats[c].done}/${cats[c].total} (${pct}%)</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('') : `<div class="empty-state">Add tasks to see category analytics.</div>`;
+
+      // 4. Badges
+      const totalDone = state.todos.filter(t => t.done).length;
+      const { streak } = computeStreak();
+      const badges = [
+        { tier: 'Bronze', title: 'First Check', req: 'Complete 1 task', ok: totalDone >= 1 },
+        { tier: 'Bronze', title: '3-Day Spark', req: '3-day streak (60%+)', ok: streak >= 3 },
+        { tier: 'Silver', title: 'Week Warrior', req: '7-day streak', ok: streak >= 7 },
+        { tier: 'Silver', title: '25 Club', req: '25 tasks completed', ok: totalDone >= 25 },
+        { tier: 'Gold', title: 'Fortnight Flow', req: '14-day streak', ok: streak >= 14 },
+        { tier: 'Platinum', title: 'Centurion', req: '100 tasks completed', ok: totalDone >= 100 }
+      ];
+      document.getElementById('badge-grid').innerHTML = badges.map(b => `
+        <div class="badge-item ${b.ok ? 'unlocked' : ''}">
+          <div class="stat-label">${b.tier}</div>
+          <div style="font-weight:700; font-size:0.9rem; margin:2px 0;">${b.ok ? '🏅 ' : '🔒 '}${b.title}</div>
+          <div class="card-sub">${b.req}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderCalendar() {
+      const y = calCursor.getFullYear(), m = calCursor.getMonth();
+      document.getElementById('cal-month-label').textContent = calCursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      if (!selectedCalDate) selectedCalDate = getPeriodKey('daily');
+
+      let html = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-head">${d}</div>`).join('');
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const k = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const list = state.todos.filter(t => t.scope === 'daily' && t.periodKey === k);
+        const sc = calcScore(list);
+        html += `<div class="cal-day ${selectedCalDate === k ? 'selected' : ''}" onclick="selectCalDay('${k}')">
+          <span>${day}</span>
+          <span class="cal-score">${list.length ? sc.pct + '%' : ''}</span>
+        </div>`;
+      }
+      document.getElementById('cal-grid').innerHTML = html;
+
+      document.getElementById('cal-selected-title').textContent = `History for ${selectedCalDate}`;
+      const dayList = state.todos.filter(t => t.scope === 'daily' && t.periodKey === selectedCalDate);
+      const daySc = calcScore(dayList);
+      document.getElementById('cal-selected-sub').textContent = dayList.length
+        ? `Weighted score: ${daySc.pct}% (${daySc.done}/${daySc.total} done)`
+        : 'No tasks logged on this date.';
+      document.getElementById('cal-day-todos').innerHTML = dayList.length ? dayList.map(t => `
+        <div class="todo-item ${t.done ? 'done' : ''}">
+          <button class="check-btn" onclick="toggleTodo('${t.id}')">${t.done ? '✓' : ''}</button>
+          <div class="todo-main">
+            <div class="todo-title">${escapeHtml(t.title)}</div>
+            <div class="todo-meta"><span class="tag p${t.priority}">P${t.priority}</span><span class="tag">${escapeHtml(t.category)}</span></div>
+          </div>
+        </div>
+      `).join('') : `<div class="empty-state">Nothing recorded for ${selectedCalDate}.</div>`;
+    }
+
+    function renderWrapped() {
+      const today = getLogicalDate();
+      let pool = state.todos;
+      let label = 'All-Time Wrapped';
+      if (currentWrapRange === 'week') {
+        label = '7-Day Wrapped';
+        const keys = new Set();
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(today.getTime()); d.setDate(d.getDate() - i); keys.add(fmtDate(d));
+        }
+        pool = state.todos.filter(t => t.scope === 'daily' && keys.has(t.periodKey));
+      } else if (currentWrapRange === 'month') {
+        label = '30-Day Wrapped';
+        const keys = new Set();
+        for (let i = 0; i < 30; i++) {
+          const d = new Date(today.getTime()); d.setDate(d.getDate() - i); keys.add(fmtDate(d));
+        }
+        pool = state.todos.filter(t => t.scope === 'daily' && keys.has(t.periodKey));
+      }
+
+      const sc = calcScore(pool);
+      const skipped = {};
+      pool.filter(t => !t.done && !t.deferred).forEach(t => {
+        skipped[t.title] = (skipped[t.title] || 0) + 1;
+      });
+      const topSkip = Object.entries(skipped).sort((a, b) => b[1] - a[1])[0];
+      const { streak } = computeStreak();
+
+      document.getElementById('wrapped-output').innerHTML = `
+        <div class="stat-label">Cadence Report</div>
+        <h2 style="font-size:1.5rem; margin-top:4px;">${label} ✨</h2>
+        <p class="card-sub" style="margin-top:4px;">Weighted priority score, consistency snapshot, and awareness for next period.</p>
+        <div class="wrapped-grid">
+          <div class="wrapped-stat">
+            <div class="stat-label">Overall Weighted Score</div>
+            <div class="stat-val accent">${sc.pct}%</div>
+          </div>
+          <div class="wrapped-stat">
+            <div class="stat-label">Tasks Completed</div>
+            <div class="stat-val">${sc.done} / ${sc.total}</div>
+          </div>
+          <div class="wrapped-stat">
+            <div class="stat-label">Current Streak</div>
+            <div class="stat-val">🔥 ${streak} days</div>
+          </div>
+          <div class="wrapped-stat">
+            <div class="stat-label">Watch Out / Avoid Next</div>
+            <div style="font-size:0.9rem; font-weight:700; margin-top:4px;">
+              ${topSkip ? `“${escapeHtml(topSkip[0])}” (missed ${topSkip[1]}×)` : 'No repeated misses — great consistency!'}
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px; font-size:0.86rem; background:var(--surface); border:1px solid var(--border); padding:12px; border-radius:10px;">
+          <strong>Next-period tip:</strong> ${sc.pct >= 80
+            ? 'You are crushing it. Try raising one recurring task to P5 or adding a stretch weekly goal.'
+            : sc.pct >= 60
+              ? 'Solid streak pace! Clear your single most-missed task earlier in the day to protect your score.'
+              : 'Focus on fewer, high-impact P4–P5 tasks and use Mark for Later (⏳) when plans change.'}
+        </div>
+      `;
+    }
+
+    function renderThemeGrid() {
+      const mode = state.settings.mode;
+      document.getElementById('theme-grid').innerHTML = THEMES.map(t => {
+        const sw = mode === 'dark' ? t.dark : t.light;
+        return `
+          <button class="theme-card ${state.settings.theme === t.id ? 'active' : ''}" onclick="setTheme('${t.id}')">
+            <div class="swatches">
+              ${sw.map(c => `<span class="swatch" style="background:${c}"></span>`).join('')}
+            </div>
+            <div class="theme-name">${t.name}</div>
+            <div class="theme-desc">${t.desc}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* ---- Actions ---- */
+    window.toggleTodo = (id) => {
+      const t = state.todos.find(x => x.id === id);
+      if (!t) return;
+      snapshotForUndo();
+      t.done = !t.done;
+      saveState();
+      renderAll();
+      showToast(t.done ? 'Completed!' : 'Marked incomplete', true);
+    };
+
+    window.toggleDefer = (id) => {
+      const t = state.todos.find(x => x.id === id);
+      if (!t) return;
+      snapshotForUndo();
+      t.deferred = !t.deferred;
+      if (t.deferred) t.done = false;
+      saveState();
+      renderAll();
+      showToast(t.deferred ? 'Marked for later (score refreshed)' : 'Restored to active', true);
+    };
+
+    window.editTodo = (id) => {
+      const t = state.todos.find(x => x.id === id);
+      if (!t) return;
+      const next = prompt('Edit task title:', t.title);
+      if (next !== null && next.trim()) {
+        snapshotForUndo();
+        t.title = next.trim();
+        saveState();
+        renderAll();
+        showToast('Task updated', true);
+      }
+    };
+
+    window.deleteTodo = (id) => {
+      snapshotForUndo();
+      state.todos = state.todos.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Task deleted', true);
+    };
+
+    window.deleteTemplate = (id) => {
+      state.templates = state.templates.filter(x => x.id !== id);
+      saveState();
+      renderTemplates();
+      showToast('Template removed');
+    };
+
+    window.setTheme = (id) => {
+      state.settings.theme = id;
+      saveState();
+      renderAll();
+    };
+
+    window.selectCalDay = (k) => {
+      selectedCalDate = k;
+      renderCalendar();
+    };
+
+    window.jumpToDate = (k) => {
+      selectedCalDate = k;
+      switchView('calendar');
+    };
+
+    function switchView(name) {
+      currentView = name;
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
+      renderAll();
+    }
+
+    /* ---- Events ---- */
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.querySelectorAll('[data-scope]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentScope = btn.dataset.scope;
+        document.querySelectorAll('[data-scope]').forEach(b => b.classList.toggle('active', b === btn));
+        renderTodosView();
+      });
+    });
+
+    document.querySelectorAll('[data-wrap]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentWrapRange = btn.dataset.wrap;
+        document.querySelectorAll('[data-wrap]').forEach(b => b.classList.toggle('active', b === btn));
+        renderWrapped();
+      });
+    });
+
+    document.getElementById('add-todo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('todo-input');
+      const title = input.value.trim();
+      if (!title) return;
+      state.todos.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        title,
+        scope: currentScope,
+        periodKey: getPeriodKey(currentScope),
+        priority: Number(document.getElementById('todo-priority').value),
+        category: document.getElementById('todo-category').value,
+        done: false,
+        deferred: false
+      });
+      input.value = '';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('add-template-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('tpl-input');
+      const title = input.value.trim();
+      if (!title) return;
+      const scope = document.getElementById('tpl-scope').value;
+      const priority = Number(document.getElementById('tpl-priority').value);
+      state.templates.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        title, scope, priority, category: 'Personal'
+      });
+      input.value = '';
+      saveState();
+      renderTemplates();
+      showToast('Recurring template saved');
+    });
+
+    document.getElementById('btn-rollover-all').addEventListener('click', () => {
+      const yKey = getYesterdayKey();
+      const tKey = getPeriodKey('daily');
+      state.todos.forEach(t => {
+        if (t.scope === 'daily' && t.periodKey === yKey && !t.done && !t.deferred) {
+          t.periodKey = tKey;
+        }
+      });
+      saveState();
+      renderAll();
+      showToast('Moved unfinished tasks to today');
+    });
+
+    document.getElementById('btn-rollover-dismiss').addEventListener('click', () => {
+      state.dismissedRolloverDate = getYesterdayKey();
+      saveState();
+      renderTodosView();
+    });
+
+    document.getElementById('quick-mode-btn').addEventListener('click', () => {
+      state.settings.mode = state.settings.mode === 'dark' ? 'light' : 'dark';
+      saveState();
+      renderAll();
+    });
+
+    document.querySelectorAll('[data-mode-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.settings.mode = btn.dataset.modePick;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('setting-rollover').addEventListener('change', (e) => {
+      state.settings.rolloverHour = Number(e.target.value);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('setting-threshold').addEventListener('change', (e) => {
+      state.settings.streakThreshold = Number(e.target.value);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('cal-prev').addEventListener('click', () => {
+      calCursor.setMonth(calCursor.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById('cal-next').addEventListener('click', () => {
+      calCursor.setMonth(calCursor.getMonth() + 1);
+      renderCalendar();
+    });
+
+    document.getElementById('toast-undo').addEventListener('click', () => {
+      if (!lastUndoSnapshot) return;
+      state.todos = JSON.parse(lastUndoSnapshot);
+      lastUndoSnapshot = null;
+      saveState();
+      renderAll();
+      showToast('Undone');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cadence-backup-${getPeriodKey('daily')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+          saveState();
+          renderAll();
+          showToast('Backup restored!');
+        } catch {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btn-load-demo').addEventListener('click', () => {
+      const sampleTitles = [
+        ['Math Practice 45m', 5, 'Study'],
+        ['Coding / JS Exercise', 4, 'Coding'],
+        ['Workout / Mobility', 3, 'Health'],
+        ['Read 15 Pages', 2, 'Personal'],
+        ['Plan Tomorrow', 1, 'Work']
+      ];
+      const today = getLogicalDate();
+      for (let i = 0; i < 30; i++) {
+        const d = new Date(today.getTime());
+        d.setDate(d.getDate() - i);
+        const k = fmtDate(d);
+        sampleTitles.forEach(([title, priority, category], idx) => {
+          const done = Math.random() > (i === 0 ? 0.45 : 0.25);
+          state.todos.push({
+            id: `demo-${k}-${idx}-${Math.random()}`,
+            title, scope: 'daily', periodKey: k, priority, category, done, deferred: false
+          });
+        });
+      }
+      saveState();
+      renderAll();
+      showToast('30-day demo data loaded');
+    });
+
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      if (!confirm('Delete all Cadence todos, templates, and history?')) return;
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderAll();
+      showToast('All data cleared');
+    });
+
+    // Boot
+    applyTemplatesForCurrentPeriods();
+    renderAll();
+
+    // Register Service Worker for offline PWA support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
